@@ -1,0 +1,1683 @@
+/* ==========================================================================
+   《〈尼尔：复制体〉：幽灵与哀悼的不可能》
+   白之书（Grimoire Weiss）× 黑之书（Grimoire Noir）× 2021 纯白服务器
+   双典籍古书排版体系 · 六项哲学同构交互 · 移动端四防线 · A4 打印
+   ========================================================================== */
+
+:root {
+  /* Default: Grimoire Weiss (白之书 · 素白旧纸与墨蓝灰印痕) */
+  --desk-bg: #c9c6bc;
+  --desk-pattern: radial-gradient(rgba(42, 46, 54, 0.055) 1px, transparent 0);
+  --bg: #f1eee5;
+  --bg-elevated: #f7f4ec;
+  --bg-subtle: #e6e1d4;
+  --page-edge: #dfd9c9;
+  --ink: #22252b;
+  --ink-muted: #525761;
+  --ink-faint: #787d86;
+  --rule: rgba(45, 56, 72, 0.16);
+  --rule-strong: rgba(45, 56, 72, 0.34);
+  --accent: #3d4d63;          /* Weiss ink blue-slate */
+  --accent-seal: #7a5c3e;     /* Aged parchment brass */
+  --accent-soft: rgba(61, 77, 99, 0.10);
+  --tape-bg: rgba(235, 226, 198, 0.72);
+  --tape-border: rgba(154, 141, 108, 0.35);
+  --crypt-bg: #eae4d6;
+  --crypt-border: rgba(61, 77, 99, 0.38);
+  --card-bg: #f8f5ee;
+  --topbar-bg: rgba(239, 235, 224, 0.95);
+  --gutter-shadow: inset 18px 0 26px -20px rgba(30, 26, 18, 0.22);
+  --book-shadow: 0 10px 40px rgba(24, 22, 18, 0.14), 6px 0 0 -2px #e6e1d2, 11px 0 0 -4px #dad4c2;
+  --shadow-soft: 0 5px 18px rgba(26, 28, 34, 0.08);
+  --lace-opacity: 0.22;
+
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --topbar-h: 58px;
+  --sidebar-w: 274px;
+  --measure: 66ch;
+  --radius: 2px;
+  --transition-zone: background-color 0.45s ease, color 0.38s ease, border-color 0.38s ease;
+}
+
+/* ---------- Zone 1: 2053 Salt Ash (Weiss Cold Prelude Page) ---------- */
+body[data-zone="salt-2053"] {
+  --desk-bg: #c6cacd;
+  --bg: #eceee9;
+  --bg-elevated: #f3f5f1;
+  --bg-subtle: #e0e3de;
+  --ink: #1e2228;
+  --ink-muted: #505862;
+  --accent: #445364;
+  --crypt-bg: #e3e6e2;
+  --topbar-bg: rgba(235, 238, 234, 0.95);
+}
+
+/* ---------- Zone 2: 3465 Bleached Crypt (Classic Grimoire Weiss Parchment) ---------- */
+body[data-zone="crypt-3465"] {
+  --desk-bg: #cbc4b4;
+  --bg: #f4efe2;
+  --bg-elevated: #faf6eb;
+  --bg-subtle: #eae2cf;
+  --ink: #24201a;
+  --ink-muted: #5b5346;
+  --accent: #455264;
+  --accent-seal: #7f6542;
+  --crypt-bg: #ebe3d1;
+  --topbar-bg: rgba(244, 239, 226, 0.95);
+}
+
+/* ---------- Zone 3: 3470 Visor & White-Out (Weathered Weiss Page) ---------- */
+body[data-zone="visor-3470"] {
+  --desk-bg: #bfc3c9;
+  --bg: #eceef1;
+  --bg-elevated: #f5f6f8;
+  --bg-subtle: #dfe3e8;
+  --ink: #1b1e24;
+  --ink-muted: #505661;
+  --accent: #4e5968;
+  --accent-seal: #8f6b3a;
+  --crypt-bg: #e2e5ea;
+  --topbar-bg: rgba(236, 238, 241, 0.95);
+}
+
+/* ---------- Zone 4: Ash & Ruins (Aged Grimoire Folio) ---------- */
+body[data-zone="ash-terminal"] {
+  --desk-bg: #b9b8b0;
+  --bg: #e8e7e0;
+  --bg-elevated: #f1f0ea;
+  --bg-subtle: #dad8cf;
+  --ink: #1d1d1a;
+  --ink-muted: #4e4e47;
+  --accent: #464e57;
+  --crypt-bg: #dfddd4;
+  --topbar-bg: rgba(232, 231, 224, 0.95);
+}
+
+/* ---------- GRIMOIRE NOIR (黑之书 · 漆黑羊皮纸与暗红封印咒纹) ---------- */
+/* Triggered automatically in Ch 4 (void-0000) OR manually anywhere via data-grimoire="noir" */
+body[data-zone="void-0000"],
+body[data-grimoire="noir"] {
+  --desk-bg: #08080a;
+  --desk-pattern: radial-gradient(rgba(182, 54, 58, 0.08) 1px, transparent 0);
+  --bg: #111114;
+  --bg-elevated: #17171c;
+  --bg-subtle: #1e1e25;
+  --page-edge: #1c1b20;
+  --ink: #dfd9cc;
+  --ink-muted: #a8a196;
+  --ink-faint: #7d776d;
+  --rule: rgba(215, 206, 190, 0.14);
+  --rule-strong: rgba(186, 58, 62, 0.42);
+  --accent: #c84b4f;          /* Grimoire Noir crimson seal */
+  --accent-seal: #c9b58e;
+  --accent-soft: rgba(200, 75, 79, 0.14);
+  --tape-bg: rgba(44, 41, 46, 0.85);
+  --tape-border: rgba(186, 58, 62, 0.36);
+  --crypt-bg: #161519;
+  --crypt-border: rgba(200, 75, 79, 0.44);
+  --card-bg: #141418;
+  --topbar-bg: rgba(17, 17, 20, 0.95);
+  --gutter-shadow: inset 18px 0 28px -18px rgba(0, 0, 0, 0.72);
+  --book-shadow: 0 14px 48px rgba(0, 0, 0, 0.65), 6px 0 0 -2px #1c1a1f, 11px 0 0 -4px #242128;
+  --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.52);
+  --lace-opacity: 0.32;
+}
+
+/* Manual Grimoire Weiss lock overrides even Ch 4 void-0000 */
+body[data-grimoire="weiss"] {
+  --desk-bg: #cbc4b4 !important;
+  --desk-pattern: radial-gradient(rgba(42, 46, 54, 0.055) 1px, transparent 0) !important;
+  --bg: #f3eee2 !important;
+  --bg-elevated: #f9f6ed !important;
+  --bg-subtle: #e8e1d0 !important;
+  --ink: #22201b !important;
+  --ink-muted: #585247 !important;
+  --ink-faint: #817a6c !important;
+  --rule: rgba(45, 56, 72, 0.16) !important;
+  --rule-strong: rgba(45, 56, 72, 0.34) !important;
+  --accent: #3d4d63 !important;
+  --accent-soft: rgba(61, 77, 99, 0.10) !important;
+  --tape-bg: rgba(235, 226, 198, 0.76) !important;
+  --tape-border: rgba(154, 141, 108, 0.38) !important;
+  --crypt-bg: #ebe4d4 !important;
+  --crypt-border: rgba(61, 77, 99, 0.38) !important;
+  --card-bg: #f8f4ea !important;
+  --topbar-bg: rgba(243, 238, 226, 0.95) !important;
+  --gutter-shadow: inset 18px 0 26px -20px rgba(30, 26, 18, 0.22) !important;
+  --book-shadow: 0 10px 40px rgba(24, 22, 18, 0.14), 6px 0 0 -2px #e6e1d2, 11px 0 0 -4px #dad4c2 !important;
+}
+
+/* ---------- Zone 6: 2021 Sterile White Server (Epilogue Contrast) ---------- */
+body[data-zone="sterile-2021"]:not([data-grimoire="noir"]):not([data-grimoire="weiss"]) {
+  --desk-bg: #f4f6f9;
+  --desk-pattern:
+    linear-gradient(to right, rgba(76, 98, 122, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 98, 122, 0.05) 1px, transparent 1px);
+  --bg: #ffffff;
+  --bg-elevated: #fafbfd;
+  --bg-subtle: #f1f4f8;
+  --ink: #15181e;
+  --ink-muted: #505866;
+  --ink-faint: #7c8594;
+  --rule: rgba(21, 24, 30, 0.11);
+  --rule-strong: rgba(21, 24, 30, 0.22);
+  --accent: #4c627a;
+  --accent-soft: rgba(76, 98, 122, 0.09);
+  --tape-bg: rgba(240, 244, 248, 0.85);
+  --tape-border: rgba(76, 98, 122, 0.22);
+  --crypt-bg: #f5f7fa;
+  --crypt-border: rgba(76, 98, 122, 0.28);
+  --card-bg: #fbfcfe;
+  --topbar-bg: rgba(255, 255, 255, 0.95);
+  --gutter-shadow: none;
+  --book-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+  --lace-opacity: 0;
+}
+
+/* Focus Reading Mode: Pure Distraction-Free Archival Folio */
+body[data-focus="true"] {
+  --desk-bg: #f6f3eb !important;
+  --desk-pattern: none !important;
+  --bg: #f6f3eb !important;
+  --bg-elevated: #fbf9f3 !important;
+  --bg-subtle: #ede8dc !important;
+  --ink: #1f1d19 !important;
+  --ink-muted: #575248 !important;
+  --ink-faint: #817a6c !important;
+  --rule: rgba(31, 29, 25, 0.13) !important;
+  --rule-strong: rgba(31, 29, 25, 0.26) !important;
+  --accent: #525c6b !important;
+  --accent-soft: rgba(82, 92, 107, 0.11) !important;
+  --crypt-bg: #efeae0 !important;
+  --crypt-border: rgba(82, 92, 107, 0.34) !important;
+  --card-bg: #f9f6ef !important;
+  --topbar-bg: rgba(246, 243, 235, 0.96) !important;
+  --gutter-shadow: none !important;
+  --book-shadow: none !important;
+  --lace-opacity: 0 !important;
+}
+
+/* ---------- Reset & Mobile Viewport Hardening ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--desk-bg);
+  background-image: var(--desk-pattern);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.92;
+  transition: var(--transition-zone);
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+body.drawer-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  opacity: 0.82;
+}
+
+/* ---------- Topbar: Grimoire Index Ribbon ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  background: var(--topbar-bg);
+  border-bottom: 2px solid var(--rule-strong);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 18px;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Subtle Baroque Lace Trim along topbar underside (Weiss/Noir signature!) */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 5px;
+  opacity: var(--lace-opacity);
+  pointer-events: none;
+  background-image: radial-gradient(circle at 6px 0, var(--accent) 3px, transparent 3.4px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.grimoire-sigil {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.topbar-brand {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.zone-badge {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* Grimoire Paper Index Tab Buttons */
+.ctl-btn {
+  appearance: none;
+  position: relative;
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ctl-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ctl-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #f7f4ec;
+  border-color: var(--accent);
+}
+
+.ctl-btn.grimoire-btn {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ctl-btn.ctl-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.menu-btn {
+  display: none;
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+}
+
+/* Thin Reading Progress Bar */
+.progress-track {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 41;
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.12s linear;
+}
+
+/* ---------- Open Grimoire Book Spread Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  max-width: 1180px;
+  margin: 22px auto 38px;
+  min-height: calc(100vh - var(--topbar-h) - 60px);
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--book-shadow);
+  position: relative;
+  transition: var(--transition-zone), box-shadow 0.45s ease;
+}
+
+/* Subtle paper folio upper ornate border inside the open book */
+.layout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  opacity: var(--lace-opacity);
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 16px),
+    linear-gradient(to bottom, var(--accent), transparent);
+  background-size: 16px 6px, 100% 3px;
+  background-repeat: repeat-x, no-repeat;
+}
+
+body[data-focus="true"] .layout {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 820px;
+  margin: 0 auto;
+  border: none;
+}
+
+body[data-focus="true"] .sidebar {
+  display: none;
+}
+
+/* ---------- Left Page: Grimoire Index Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: 30px 18px 42px 22px;
+  border-right: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-sans);
+}
+
+.toc-heading {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-item {
+  margin-bottom: 4px;
+}
+
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  border-left: 2px solid transparent;
+  border-bottom: 1px dotted transparent;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.toc-link:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.toc-link.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-left-color: var(--accent);
+  border-bottom-color: var(--rule-strong);
+  background: var(--accent-soft);
+}
+
+.toc-year {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--accent);
+  min-width: 34px;
+}
+
+.toc-sublist {
+  list-style: none;
+  margin: 2px 0 8px 14px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--rule);
+}
+
+.toc-sublink {
+  display: block;
+  padding: 3px 6px;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+.toc-sublink:hover,
+.toc-sublink.active {
+  color: var(--ink);
+}
+
+.toc-gap-divider {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-faint);
+  padding: 6px 8px;
+  margin: 5px 0;
+  border-top: 1px dashed var(--rule-strong);
+  border-bottom: 1px dashed var(--rule-strong);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Mobile Drawer (Root Level — Zero Stacking Context Traps!) ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 12, 16, 0.58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 95;
+  width: min(312px, 86vw);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border-right: 2px solid var(--rule-strong);
+  transform: translateX(-104%);
+  transition: transform 0.26s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-serif);
+  flex: 0 0 auto;
+}
+
+.drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px 32px;
+  font-family: var(--font-sans);
+}
+
+.drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Right Page: Grimoire Manuscript Folio ---------- */
+.main-col {
+  min-width: 0;
+  padding: 0 44px 96px;
+  box-shadow: var(--gutter-shadow);
+}
+
+.article-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---------- Hero / Title Folio ---------- */
+.hero {
+  padding: 54px 0 36px;
+  border-bottom: 2px double var(--rule-strong);
+  margin-bottom: 40px;
+}
+
+.hero-grimoire-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hero-timeline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  color: var(--ink-muted);
+  padding: 4px 11px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+}
+
+.hero-crest-label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.42rem);
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+  margin: 0 0 12px;
+}
+
+.hero-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+  line-height: 1.55;
+}
+
+/* Masking-Tape Pinned Abstract Folio */
+.abstract-box {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  padding: 22px 24px;
+  margin-top: 24px;
+  font-size: 0.93rem;
+  line-height: 1.84;
+  box-shadow: var(--shadow-soft);
+}
+
+.abstract-box::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 72px;
+  height: 15px;
+  background: var(--tape-bg);
+  border: 1px solid var(--tape-border);
+  transform: rotate(-1.6deg);
+  pointer-events: none;
+}
+
+.abstract-box p {
+  margin: 0 0 12px;
+  text-indent: 0;
+}
+
+.abstract-box p:last-child {
+  margin-bottom: 0;
+}
+
+.abstract-en {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 0.87rem;
+  line-height: 1.72;
+  color: var(--ink-muted);
+}
+
+/* Collapsible Panels (English Abstract & Scope/Methodology Note) */
+.collapse-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 13px;
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collapse-toggle:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.collapse-panel[hidden] {
+  display: none;
+}
+
+.scope-banner {
+  position: relative;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.scope-banner::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 26px;
+  width: 64px;
+  height: 14px;
+  background: var(--tape-bg);
+  border: 1px solid var(--tape-border);
+  transform: rotate(1.5deg);
+  pointer-events: none;
+}
+
+.scope-banner-meta {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.scope-banner-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin: 2px 0 4px;
+  color: var(--ink);
+}
+
+.scope-banner-sub {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.scope-banner .collapse-toggle {
+  margin-top: 0;
+  flex: 0 0 auto;
+}
+
+.scope-collapse-body {
+  padding-top: 18px;
+}
+
+/* ---------- Prose Typography & Grimoire Ink Rules ---------- */
+.chapter-section {
+  padding-top: 18px;
+  margin-bottom: 56px;
+}
+
+.chapter-marker {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+/* Grimoire Weiss/Noir Double-Ruled Ink Chapter Heading */
+h2.sec-h2 {
+  position: relative;
+  font-size: clamp(1.36rem, 2.4vw, 1.72rem);
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-strong);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+h2.sec-h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 96px;
+  height: 2px;
+  background: var(--accent);
+}
+
+h3.sec-h3 {
+  font-size: clamp(1.08rem, 1.8vw, 1.24rem);
+  line-height: 1.45;
+  font-weight: 700;
+  margin: 36px 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+.prose-p {
+  font-size: 1.04rem;
+  margin: 0 0 1.28em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.prose-p strong {
+  font-weight: 700;
+}
+
+.prose-p em {
+  font-style: italic;
+}
+
+/* Forest of Myth black-screen literary echo box */
+.terminal-section-wrap {
+  background: #0c0d10;
+  color: #e4e1d8;
+  padding: 28px 26px 22px;
+  margin: 30px -18px;
+  border: 1px solid rgba(228, 225, 216, 0.22);
+  box-shadow: inset 0 0 0 4px #0c0d10, inset 0 0 0 5px rgba(228, 225, 216, 0.12);
+}
+
+.terminal-section-wrap h3.sec-h3 {
+  color: #f2efe7;
+  margin-top: 0;
+  padding-left: 0;
+  border-left: none;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(228, 225, 216, 0.26);
+}
+
+.terminal-section-wrap .prose-p {
+  color: #dedbd2;
+}
+
+.terminal-section-wrap .fn-ref {
+  color: #d7c7a2;
+  border-color: rgba(215, 199, 162, 0.45);
+}
+
+.terminal-section-wrap .crypt-drawer {
+  background: #171a20;
+  border-color: rgba(215, 199, 162, 0.36);
+  color: #d7d4cb;
+}
+
+body[data-focus="true"] .terminal-section-wrap {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  margin: 24px 0;
+  border-color: var(--rule-strong);
+  box-shadow: none;
+}
+
+body[data-focus="true"] .terminal-section-wrap h3.sec-h3,
+body[data-focus="true"] .terminal-section-wrap .prose-p {
+  color: var(--ink);
+}
+
+/* ---------- 1. In-Place Crypt Footnotes (Grimoire Seal Stamp + Folded Note) ---------- */
+.fn-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  line-height: 1;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1px;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.fn-ref:hover,
+.fn-ref[aria-expanded="true"] {
+  background: var(--accent);
+  color: #f7f4ec;
+  border-color: var(--accent);
+}
+
+/* Desktop Hover Preview Tooltip */
+.fn-tooltip {
+  position: fixed;
+  z-index: 80;
+  max-width: 390px;
+  padding: 12px 14px;
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border: 1px solid var(--crypt-border);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.62;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.fn-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fn-tooltip-head {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+}
+
+/* In-Place Expanded Crypt Drawer (Folded Paper Insert inside the Grimoire) */
+.crypt-drawer {
+  margin: -4px 0 24px;
+  padding: 15px 18px;
+  background: var(--crypt-bg);
+  border-top: 1px solid var(--crypt-border);
+  border-bottom: 1px solid var(--crypt-border);
+  border-left: 3px solid var(--accent);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.06);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.72;
+  color: var(--ink);
+  animation: cryptOpen 0.22s ease;
+}
+
+@keyframes cryptOpen {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.crypt-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--accent);
+}
+
+.crypt-close {
+  appearance: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.crypt-close:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* ---------- 2. Sous Rature (Trace Lens) ---------- */
+.sr-term {
+  position: relative;
+  display: inline;
+  transition: color 0.25s ease;
+}
+
+.sr-alt {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-left: 3px;
+}
+
+body[data-trace="true"] .sr-term {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+
+body[data-trace="true"] .sr-term .sr-alt {
+  display: inline;
+  text-decoration: none;
+}
+
+/* ---------- 3. Route B Nachträglichkeit Ghost Marginalia ---------- */
+.ghost-note {
+  display: none;
+  margin: -4px 0 22px;
+  padding: 11px 15px;
+  border-left: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.ghost-note-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+body[data-route="B"] .ghost-note {
+  display: block;
+  animation: cryptOpen 0.28s ease;
+}
+
+body[data-focus="true"] .ghost-note {
+  display: none !important;
+}
+
+.route-b-hint {
+  margin: 22px 0;
+  padding: 13px 16px;
+  border: 1px dashed var(--rule-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+body[data-focus="true"] .route-b-hint {
+  display: none;
+}
+
+/* ---------- 4. Philosophical Interactive Cards (Pinned Grimoire Inserts) ---------- */
+.philo-card {
+  position: relative;
+  margin: 34px 0 36px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-sans);
+}
+
+.philo-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-0.8deg);
+  width: 78px;
+  height: 15px;
+  background: var(--tape-bg);
+  border: 1px solid var(--tape-border);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-focus="true"] .philo-card {
+  display: none;
+}
+
+.philo-card-head {
+  padding: 15px 18px 13px;
+  border-bottom: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--bg-subtle);
+}
+
+.philo-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.philo-card-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2px 0 0;
+}
+
+.philo-card-body {
+  padding: 18px;
+  font-size: 0.88rem;
+  line-height: 1.72;
+}
+
+.tab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  appearance: none;
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule-strong);
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #f7f4ec;
+  border-color: var(--accent);
+}
+
+/* Destinerrance Postal Track */
+.postal-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.postal-node {
+  padding: 11px 12px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+}
+
+.postal-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.postal-step-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+.postal-step-desc {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* Visor Effect Card */
+.visor-stage {
+  padding: 16px;
+  border: 1px solid var(--rule-strong);
+  background: #101115;
+  color: #e2dfd7;
+}
+
+.visor-speaker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #d08c7a;
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+}
+
+.visor-quote {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin: 0 0 10px;
+}
+
+.visor-quote.garbled {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: #9398a3;
+  filter: blur(0.4px);
+}
+
+.visor-meta {
+  font-size: 0.79rem;
+  color: #aba89f;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(226, 223, 215, 0.2);
+}
+
+.attack-gauge-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.attack-gauge-fill {
+  height: 100%;
+  width: 68%;
+  background: #d2ad56;
+  animation: gaugeShrink 4.5s infinite linear;
+}
+
+@keyframes gaugeShrink {
+  0% { width: 100%; }
+  100% { width: 8%; }
+}
+
+/* Sous Rature Weiss Menu Erasure Card */
+.weiss-erasure-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background: #0c0d10;
+  color: #e4e1d8;
+}
+
+.weiss-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(228, 225, 216, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transition: opacity 0.45s ease, color 0.45s ease;
+}
+
+.weiss-row:last-child {
+  border-bottom: none;
+}
+
+.weiss-row.erased {
+  text-decoration: line-through;
+  text-decoration-color: #c84b4f;
+  opacity: 0.36;
+}
+
+.weiss-status {
+  font-size: 0.72rem;
+  color: #c9b58e;
+}
+
+/* Electronic Wunderblock Card */
+.wunderblock-surface {
+  background: #0a0b0e;
+  color: #e2dfd7;
+  border: 1px solid rgba(200, 75, 79, 0.38);
+  padding: 18px;
+}
+
+.wb-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wb-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 8px 11px;
+  background: #16171d;
+  border: 1px solid rgba(226, 223, 215, 0.28);
+  color: #f0ede6;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+}
+
+.wb-btn {
+  appearance: none;
+  padding: 8px 13px;
+  background: transparent;
+  color: #e2dfd7;
+  border: 1px solid rgba(226, 223, 215, 0.36);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.wb-btn:hover {
+  background: rgba(200, 75, 79, 0.2);
+  border-color: #c84b4f;
+}
+
+.wb-btn.primary {
+  background: #dcd9d0;
+  color: #111215;
+  border-color: #dcd9d0;
+  font-weight: 600;
+}
+
+.wb-msg {
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  color: #e09184;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.wb-wax-layer {
+  margin-top: 14px;
+  padding: 13px 14px;
+  background: #060608;
+  border: 1px dashed rgba(200, 75, 79, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #9e9a8e;
+  line-height: 1.65;
+  display: none;
+}
+
+.wb-wax-layer.visible {
+  display: block;
+}
+
+.lunar-tear-ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 0 8px;
+  opacity: 0.88;
+}
+
+.lunar-tear-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+/* ---------- Verified 16:9 Gameplay Figures (Grimoire Weiss Taped Photos!) ---------- */
+.media-fig {
+  position: relative;
+  margin: 34px 0 36px;
+  padding: 8px 8px 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-soft);
+}
+
+.media-fig::before,
+.media-fig::after {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 14px;
+  background: var(--tape-bg);
+  border: 1px solid var(--tape-border);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.media-fig::before {
+  top: -7px;
+  left: 18px;
+  transform: rotate(-3.5deg);
+}
+
+.media-fig::after {
+  top: -7px;
+  right: 18px;
+  transform: rotate(3.2deg);
+}
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0e11;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-cap {
+  padding: 12px 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.64;
+  color: var(--ink-muted);
+}
+
+.media-cap strong {
+  color: var(--ink);
+}
+
+.media-src {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Endnotes & Bibliography ---------- */
+.endnotes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.endnote-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--rule-strong);
+  font-size: 0.88rem;
+  line-height: 1.76;
+  color: var(--ink-muted);
+}
+
+.endnote-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.bib-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.bib-list li {
+  padding: 7px 0 7px 1.8em;
+  text-indent: -1.8em;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 2px double var(--rule-strong);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.72;
+  color: var(--ink-faint);
+}
+
+/* ---------- Responsive Breakpoints (Android Chrome / Edge / iOS Safari) ---------- */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .sidebar {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+  .main-col {
+    padding: 0 20px 72px;
+    box-shadow: none;
+  }
+  .zone-badge {
+    display: none;
+  }
+  .postal-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .terminal-section-wrap {
+    margin: 24px -8px;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .grimoire-sigil {
+    display: none;
+  }
+  .topbar-controls .hide-xs {
+    display: none;
+  }
+  .ctl-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  .main-col {
+    padding: 0 15px 64px;
+  }
+  .hero {
+    padding: 34px 0 26px;
+  }
+  .prose-p {
+    font-size: 0.99rem;
+    line-height: 1.88;
+  }
+  .postal-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .endnote-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .media-fig::before,
+  .media-fig::after {
+    width: 42px;
+    height: 11px;
+  }
+}
+
+/* ---------- A4 Print Stylesheet ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm 18mm;
+  }
+  body,
+  body[data-zone],
+  body[data-grimoire],
+  .layout,
+  .terminal-section-wrap {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+  .layout::before,
+  .topbar,
+  .progress-track,
+  .sidebar,
+  .mobile-drawer,
+  .drawer-backdrop,
+  .fn-tooltip,
+  .philo-card,
+  .route-b-hint,
+  .crypt-drawer,
+  .ghost-note,
+  .collapse-toggle,
+  .media-fig::before,
+  .media-fig::after,
+  .abstract-box::before,
+  .scope-banner::before {
+    display: none !important;
+  }
+  .collapse-panel[hidden] {
+    display: block !important;
+  }
+  .scope-banner {
+    border: none !important;
+    padding: 0 0 8px !important;
+    background: transparent !important;
+  }
+  .layout {
+    display: block !important;
+    max-width: none !important;
+  }
+  .main-col {
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .article-inner {
+    max-width: none !important;
+  }
+  .media-fig {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cccccc !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .media-cap,
+  .endnote-item,
+  .bib-list li,
+  .abstract-en {
+    color: #222222 !important;
+  }
+  h2.sec-h2, h3.sec-h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+  .fn-ref {
+    border: none !important;
+    background: none !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+  }
+  .fn-ref::before { content: "["; }
+  .fn-ref::after { content: "]"; }
+}
