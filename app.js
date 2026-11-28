@@ -74,29 +74,17 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  /* ---------- 2. Global Toggles (Grimoire Weiss/Noir / Route B / Focus) ---------- */
-  const btnGrimoire = document.querySelectorAll("[data-action='toggle-grimoire']");
+  /* ---------- 2. Global Toggles (Route A/B / Focus) ---------- */
   const btnRoute = document.querySelectorAll("[data-action='toggle-route']");
   const btnFocus = document.querySelectorAll("[data-action='toggle-focus']");
   const sigilEl = document.getElementById("grimoire-sigil");
   const crestLabelEl = document.getElementById("hero-crest-label");
 
-  const GRIMOIRE_CYCLE = ["auto", "weiss", "noir"];
-
   function syncToggleUI() {
-    const grimoire = body.getAttribute("data-grimoire") || "auto";
     const zone = body.getAttribute("data-zone") || "salt-2053";
     const isB = body.getAttribute("data-route") === "B";
     const isFocus = body.getAttribute("data-focus") === "true";
-
-    const isCurrentlyNoir = grimoire === "noir" || (grimoire === "auto" && zone === "void-0000");
-
-    btnGrimoire.forEach((b) => {
-      b.setAttribute("aria-pressed", String(grimoire !== "auto"));
-      if (grimoire === "auto") b.textContent = "典籍 · 随章自动";
-      else if (grimoire === "weiss") b.textContent = "白之书 · WEISS";
-      else b.textContent = "黑之书 · NOIR";
-    });
+    const isCurrentlyNoir = zone === "void-0000";
 
     if (sigilEl) sigilEl.textContent = isCurrentlyNoir ? "黒" : "白";
     if (crestLabelEl) {
@@ -112,18 +100,6 @@
       b.textContent = isFocus ? "退出专注" : "专注阅读";
     });
   }
-
-  btnGrimoire.forEach((b) =>
-    b.addEventListener("click", () => {
-      const cur = body.getAttribute("data-grimoire") || "auto";
-      const next = GRIMOIRE_CYCLE[(GRIMOIRE_CYCLE.indexOf(cur) + 1) % GRIMOIRE_CYCLE.length];
-      body.setAttribute("data-grimoire", next);
-      if (next !== "auto" && body.getAttribute("data-focus") === "true") {
-        body.setAttribute("data-focus", "false");
-      }
-      syncToggleUI();
-    })
-  );
 
   btnRoute.forEach((b) =>
     b.addEventListener("click", () => {

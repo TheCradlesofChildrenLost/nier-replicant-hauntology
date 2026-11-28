@@ -99,10 +99,8 @@ body[data-zone="ash-terminal"] {
   --crypt-bg: #e1dfd6;
 }
 
-/* ---------- GRIMOIRE NOIR (黑之书 · 记忆之树暗夜毛玻璃 × 暗金与绯红封印) ---------- */
-/* Mirrors Posters 02 & 03 midnight slate/gold/crimson palette */
-body[data-zone="void-0000"],
-body[data-grimoire="noir"] {
+/* ---------- Zone 5: 0000 Ending D Void (Grimoire Noir Dark Folio) ---------- */
+body[data-zone="void-0000"] {
   --desk-bg: #07090d;
   --desk-pattern: radial-gradient(rgba(212, 196, 162, 0.05) 1px, transparent 0);
   --bg: #0e1218;
@@ -130,32 +128,8 @@ body[data-grimoire="noir"] {
   --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.48);
 }
 
-/* Manual Grimoire Weiss lock overrides even Ch 4 void-0000 */
-body[data-grimoire="weiss"] {
-  --desk-bg: #12161d !important;
-  --desk-pattern: radial-gradient(rgba(212, 196, 162, 0.06) 1px, transparent 0) !important;
-  --bg: #f4efe4 !important;
-  --bg-elevated: #faf6ed !important;
-  --bg-subtle: #e9e2d2 !important;
-  --ink: #201f1b !important;
-  --ink-muted: #565248 !important;
-  --ink-faint: #7d786c !important;
-  --rule: rgba(42, 52, 68, 0.15) !important;
-  --rule-strong: rgba(42, 52, 68, 0.30) !important;
-  --accent: #38495e !important;
-  --accent-seal: #9a7e52 !important;
-  --seal-soft: rgba(154, 126, 82, 0.09) !important;
-  --seal-border: rgba(154, 126, 82, 0.38) !important;
-  --accent-soft: rgba(56, 73, 94, 0.09) !important;
-  --crypt-bg: #ece5d6 !important;
-  --crypt-border: rgba(56, 73, 94, 0.34) !important;
-  --card-bg: #f9f5ec !important;
-  --gutter-shadow: inset 18px 0 26px -22px rgba(20, 18, 14, 0.22) !important;
-  --book-shadow: 0 20px 60px rgba(4, 7, 12, 0.45), 0 0 0 1px rgba(235, 230, 218, 0.14) !important;
-}
-
 /* ---------- Zone 6: 2021 Sterile White Server (Epilogue Contrast) ---------- */
-body[data-zone="sterile-2021"]:not([data-grimoire="noir"]):not([data-grimoire="weiss"]) {
+body[data-zone="sterile-2021"] {
   --desk-bg: #edf1f6;
   --desk-pattern:
     linear-gradient(to right, rgba(76, 98, 122, 0.06) 1px, transparent 1px),
@@ -314,8 +288,7 @@ body[data-focus="true"] .topbar {
   background: rgba(212, 196, 162, 0.08);
 }
 
-body[data-zone="void-0000"] .grimoire-sigil,
-body[data-grimoire="noir"] .grimoire-sigil {
+body[data-zone="void-0000"] .grimoire-sigil {
   border-color: rgba(200, 75, 79, 0.65);
   color: #e2787c;
   background: rgba(200, 75, 79, 0.14);
@@ -394,7 +367,6 @@ body[data-focus="true"] .zone-badge {
   border-color: var(--accent);
 }
 
-body[data-grimoire="noir"] .ctl-btn[aria-pressed="true"],
 body[data-zone="void-0000"] .ctl-btn[aria-pressed="true"] {
   background: #c84b4f;
   color: #faf7f0;
@@ -433,10 +405,10 @@ body[data-focus="true"] .topbar .ctl-btn[aria-pressed="true"] {
   border-color: var(--ink);
 }
 
-.ctl-btn.grimoire-btn {
+.ctl-btn.route-btn {
   font-family: var(--font-serif);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .ctl-btn.ctl-link {
@@ -471,8 +443,7 @@ body[data-focus="true"] .topbar .ctl-btn[aria-pressed="true"] {
   transition: width 0.12s linear;
 }
 
-body[data-zone="void-0000"] .progress-fill,
-body[data-grimoire="noir"] .progress-fill {
+body[data-zone="void-0000"] .progress-fill {
   background: linear-gradient(90deg, #c84b4f, #e5938d);
 }
 
@@ -1701,7 +1672,6 @@ body[data-focus="true"] .philo-card {
   border-color: var(--accent);
 }
 
-body[data-grimoire="noir"] .tab-btn.active,
 body[data-zone="void-0000"] .tab-btn.active {
   background: #d4c4a2;
   color: #101319;
@@ -2218,7 +2188,6 @@ body[data-zone="void-0000"] .tab-btn.active {
   }
   body,
   body[data-zone],
-  body[data-grimoire],
   .layout,
   .hero-cover,
   .terminal-section-wrap {
