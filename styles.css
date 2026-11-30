@@ -1417,6 +1417,17 @@ h3.sec-h3 {
   color: #dedad0;
 }
 
+.terminal-section-wrap .ghost-note {
+  background: rgba(200, 75, 79, 0.11);
+  border-color: rgba(200, 75, 79, 0.42);
+  border-left-color: #d96b6f;
+  color: #dcd6ca;
+}
+
+.terminal-section-wrap .ghost-note-tag {
+  color: #e68a8d;
+}
+
 body[data-focus="true"] .terminal-section-wrap {
   background: var(--bg-elevated);
   color: var(--ink);
@@ -1562,6 +1573,17 @@ body[data-focus="true"] .terminal-section-wrap .prose-p {
   text-transform: uppercase;
   color: var(--accent-seal);
   margin-right: 8px;
+}
+
+body[data-zone="void-0000"] .ghost-note {
+  background: rgba(200, 75, 79, 0.12);
+  border-color: rgba(200, 75, 79, 0.42);
+  border-left-color: #d96b6f;
+  color: #d8d2c6;
+}
+
+body[data-zone="void-0000"] .ghost-note-tag {
+  color: #e68a8d;
 }
 
 body[data-route="B"] .ghost-note {
